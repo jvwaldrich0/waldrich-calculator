@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import QtQuick
 
-// The four calculators, in a black pill as a small Dynamic Island.
+// The four calculators, in a black pill as a small Waldrich Island.
 Rectangle {
     id: pill
     required property Calc calc

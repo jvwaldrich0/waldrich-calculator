@@ -14,7 +14,7 @@
 
 </div>
 
-Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro) and [Dynamic Island](https://github.com/jvwaldrich0/dynamic-island). It works with any Plasma theme, and follows your colors and accent.
+Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro) and [Waldrich Island](https://github.com/jvwaldrich0/waldrich-island). It works with any Plasma theme, and follows your colors and accent.
 
 - **Basic**: you write the whole expression and see the result while you type. `200 + 10%` is 220, `15% of 200` is 30.
 - **Scientific**: trigonometry and its inverses, hyperbolic functions, logarithms, roots, factorials, memory, and equations such as `x^2 = 9`.
