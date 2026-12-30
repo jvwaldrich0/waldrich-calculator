@@ -27,7 +27,6 @@ Item {
 
     Row {
         id: memory
-        height: 24
         spacing: 8
         Chips {
             options: [{ value: "deg", label: "DEG" }, { value: "rad", label: "RAD" }, { value: "grad", label: "GRAD" }]

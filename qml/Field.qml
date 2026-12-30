@@ -5,8 +5,8 @@ import QtQuick
 TextInput {
     id: field
     required property Calc calc
-    property real largest: 46
-    property real smallest: 20
+    property real largest: Theme.px(46)
+    property real smallest: Theme.px(20)
     clip: true
     horizontalAlignment: TextInput.AlignRight
     verticalAlignment: TextInput.AlignVCenter
@@ -17,7 +17,7 @@ TextInput {
     inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
     font.weight: Font.Light
     font.features: ({ "tnum": 1 })
-    font.pixelSize: Math.max(smallest, Math.min(largest, Math.floor(largest * (width - 6) / Math.max(1, metrics.advanceWidth))))
+    font.pixelSize: Math.max(smallest, Math.min(largest, Math.floor(height * 0.9), Math.floor(largest * (width - 6) / Math.max(1, metrics.advanceWidth))))
     Accessible.role: Accessible.EditableText
     Accessible.name: qsTr("Expression")
 
