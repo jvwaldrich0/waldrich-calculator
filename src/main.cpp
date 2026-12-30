@@ -30,18 +30,18 @@ static QString applicationName()
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("vitro-calculator"));
+    app.setApplicationName(QStringLiteral("waldrich-calculator"));
     app.setApplicationVersion(QStringLiteral(APP_VERSION));
     app.setDesktopFileName(QStringLiteral(APP_ID));
     app.setApplicationDisplayName(applicationName());
     app.setWindowIcon(QIcon::fromTheme(QStringLiteral(APP_ID), QIcon(QStringLiteral(":/icon.svg"))));
 
     QTranslator translator;
-    if (translator.load(QLocale(), QStringLiteral("vitro-calculator"), QStringLiteral("_"), QStringLiteral(":/i18n")))
+    if (translator.load(QLocale(), QStringLiteral("waldrich-calculator"), QStringLiteral("_"), QStringLiteral(":/i18n")))
         app.installTranslator(&translator);
 
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed, &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
-    engine.loadFromModule("VitroCalculator", "Main");
+    engine.loadFromModule("WaldrichCalculator", "Main");
     return app.exec();
 }
