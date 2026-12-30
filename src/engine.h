@@ -33,8 +33,8 @@ public:
     // Slow, uses the network; the only function that may run in another thread.
     static bool downloadRates();
 
-    static QString answer() { return QStringLiteral("vitro_ans"); }
-    static QString memory() { return QStringLiteral("vitro_mem"); }
+    static QString answer() { return QStringLiteral("waldrich_ans"); }
+    static QString memory() { return QStringLiteral("waldrich_mem"); }
 
 private:
     bool knows(const QString &expression) const;

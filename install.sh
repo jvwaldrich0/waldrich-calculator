@@ -5,7 +5,7 @@
 # usage: install.sh [--remove]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); build=$here/build
-prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=io.github.jvwaldrich0.VitroCalculator
+prefix=$HOME/.local; data=${XDG_DATA_HOME:-$prefix/share}; id=lu.waldrich.Calculator
 desktop=$data/applications/$id.desktop; icon=$data/icons/hicolor/scalable/apps/$id.svg
 
 refresh() { # the menu and the icons, where these tools exist
@@ -14,16 +14,16 @@ refresh() { # the menu and the icons, where these tools exist
 }
 
 if [[ ${1:-} == --remove ]]; then
-    rm -f "$prefix/bin/vitro-calculator" "$desktop" "$icon"
+    rm -f "$prefix/bin/waldrich-calculator" "$desktop" "$icon"
     refresh
-    echo "Removed. The history and settings are still in $data/vitro-calculator and ${XDG_CONFIG_HOME:-$HOME/.config}/vitro-calculator.conf"
+    echo "Removed. The history and settings are still in $data/waldrich-calculator and ${XDG_CONFIG_HOME:-$HOME/.config}/waldrich-calculator.conf"
     exit
 fi
 
 cmake -S "$here" -B "$build" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$prefix" > /dev/null
-cmake --build "$build" -j"${JOBS:-$(nproc)}" --target vitro-calculator > /dev/null
+cmake --build "$build" -j"${JOBS:-$(nproc)}" --target waldrich-calculator > /dev/null
 # install replaces the file instead of writing into it, so an open calculator goes on
-install -Dm755 "$build/vitro-calculator" "$prefix/bin/vitro-calculator"
+install -Dm755 "$build/waldrich-calculator" "$prefix/bin/waldrich-calculator"
 install -Dm644 "$build/$id.desktop" "$desktop"
 install -Dm644 "$here/data/icon.svg" "$icon"
 refresh

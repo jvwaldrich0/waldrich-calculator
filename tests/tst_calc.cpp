@@ -29,7 +29,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QStandardPaths::setTestModeEnabled(true);
-        QCoreApplication::setApplicationName(QStringLiteral("vitro-calculator-test"));
+        QCoreApplication::setApplicationName(QStringLiteral("waldrich-calculator-test"));
         QSettings().clear();
         calc = std::make_unique<Calc>();
         calc->clearHistory();
@@ -124,7 +124,7 @@ private Q_SLOTS:
 
     void commandsDontRun()
     {
-        const QString file = QDir::tempPath() + QStringLiteral("/vitro-calculator-command");
+        const QString file = QDir::tempPath() + QStringLiteral("/waldrich-calculator-command");
         QFile::remove(file);
         calc->paste(QStringLiteral("command(\"touch %1\")").arg(file));
         calc->equals();

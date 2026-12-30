@@ -2,7 +2,7 @@
 
 <img src="data/icon.svg" alt="" width="96">
 
-# Vitro Calculator
+# Waldrich Calculator
 
 **A calculator of dark and light glass for KDE Plasma 6.**
 
@@ -35,8 +35,8 @@ You need Qt 6.8 or later, KWindowSystem 6, [libqalculate](https://qalculate.gith
 
 ```sh
 sudo pacman -S --needed base-devel cmake qt6-declarative qt6-tools kwindowsystem libqalculate
-git clone https://github.com/jvwaldrich0/vitro-calculator
-cd vitro-calculator
+git clone https://github.com/jvwaldrich0/waldrich-calculator
+cd waldrich-calculator
 ./install.sh
 ```
 
