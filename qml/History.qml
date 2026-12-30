@@ -8,14 +8,15 @@ Item {
 
     Text {
         x: 18
-        height: 48
+        height: clear.height + 20
         verticalAlignment: Text.AlignVCenter
         text: qsTr("History")
         color: Theme.text
-        font.pixelSize: 14
+        font.pixelSize: Theme.px(14)
         font.weight: Font.DemiBold
     }
     GlyphButton {
+        id: clear
         anchors { right: parent.right; rightMargin: 12 }
         y: 10
         visible: list.count > 0
@@ -31,11 +32,11 @@ Item {
         wrapMode: Text.WordWrap
         text: qsTr("What you calculate shows up here")
         color: Theme.faint
-        font.pixelSize: 13
+        font.pixelSize: Theme.px(13)
     }
     ListView {
         id: list
-        anchors { fill: parent; topMargin: 48; leftMargin: 8; rightMargin: 8; bottomMargin: 8 }
+        anchors { fill: parent; topMargin: clear.height + 20; leftMargin: 8; rightMargin: 8; bottomMargin: 8 }
         clip: true
         spacing: 2
         boundsBehavior: Flickable.StopAtBounds
@@ -46,7 +47,7 @@ Item {
             required property var modelData
             readonly property bool hovered: hover.hovered
             width: list.width
-            height: 54
+            height: Theme.px(54)
             radius: 11
             color: hovered ? Theme.hover : "transparent"
             Accessible.role: Accessible.Button
@@ -60,23 +61,24 @@ Item {
                 }
             }
             Text {
-                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8; leftMargin: entry.hovered ? 66 : 10; rightMargin: 10 }
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 8; leftMargin: entry.hovered ? 10 + actions.width : 10; rightMargin: 10 }
                 horizontalAlignment: Text.AlignRight
                 elide: Text.ElideLeft
                 text: entry.modelData.text
                 color: Theme.dim
-                font.pixelSize: 12
+                font.pixelSize: Theme.px(12)
             }
             Text {
-                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 7; leftMargin: entry.hovered ? 66 : 10; rightMargin: 10 }
+                anchors { left: parent.left; right: parent.right; bottom: parent.bottom; margins: 7; leftMargin: entry.hovered ? 10 + actions.width : 10; rightMargin: 10 }
                 horizontalAlignment: Text.AlignRight
                 elide: Text.ElideRight
                 text: entry.modelData.result
                 color: Theme.text
-                font.pixelSize: 17
+                font.pixelSize: Theme.px(17)
                 font.features: ({ "tnum": 1 })
             }
             Row {
+                id: actions
                 visible: entry.hovered
                 x: 6
                 anchors.verticalCenter: parent.verticalCenter

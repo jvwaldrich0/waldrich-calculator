@@ -11,6 +11,7 @@ QtObject {
     readonly property color dim: Qt.alpha(text, 0.58)
     readonly property color faint: Qt.alpha(text, 0.34)
     readonly property color accent: palette.highlight
+    readonly property color accentText: palette.highlightedText
     readonly property color warning: dark ? "#ff9f0a" : "#c25e00"
     readonly property color line: dark ? Qt.rgba(1, 1, 1, 0.1) : Qt.rgba(0, 0, 0, 0.1)
     readonly property color popup: dark ? Qt.lighter(palette.window, 1.35) : "#ffffff"
@@ -18,6 +19,12 @@ QtObject {
     readonly property color action: dark ? Qt.rgba(1, 1, 1, 0.055) : Qt.rgba(0, 0, 0, 0.055)
     readonly property color hover: dark ? Qt.rgba(1, 1, 1, 0.08) : Qt.rgba(0, 0, 0, 0.06)
 
+    readonly property real pace: Desktop.pace // of the animations, 0 is none
+
+    // A size in pixels, for the text size of the system. Also for what is around text and has to grow with it.
+    function px(size) {
+        return Math.round(size * Desktop.textScale);
+    }
     function glass(blur) {
         if (!blur)
             return palette.window;

@@ -13,7 +13,7 @@ Rectangle {
         id: button
         x: 6
         y: 6
-        width: Math.min(parent.width * 0.46, column.width + 38)
+        width: Math.min(parent.width * 0.46, column.width + 22 + Theme.px(16))
         height: parent.height - 12
         radius: 11
         color: area.containsMouse ? Theme.hover : "transparent"
@@ -24,14 +24,14 @@ Rectangle {
             id: column
             x: 10
             anchors.verticalCenter: parent.verticalCenter
-            width: Math.min(row.width * 0.46 - 38, Math.max(symbol.implicitWidth, name.implicitWidth))
-            Text { id: symbol; text: row.unit.symbol; color: Theme.text; font.pixelSize: 18; font.weight: Font.DemiBold }
-            Text { id: name; text: row.unit.name; color: Theme.dim; font.pixelSize: 11; width: parent.width; elide: Text.ElideRight }
+            width: Math.min(row.width * 0.46 - 22 - Theme.px(16), Math.max(symbol.implicitWidth, name.implicitWidth))
+            Text { id: symbol; text: row.unit.symbol; color: Theme.text; font.pixelSize: Theme.px(18); font.weight: Font.DemiBold }
+            Text { id: name; text: row.unit.name; color: Theme.dim; font.pixelSize: Theme.px(11); width: parent.width; elide: Text.ElideRight }
         }
         Glyph {
             anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
             name: "keyboard-arrow-down"
-            size: 16
+            size: Theme.px(16)
             color: Theme.dim
         }
         MouseArea {

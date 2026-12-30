@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "calc.h"
+#include "desktop.h"
 #include "units.h"
 
+#include <KConfigGroup>
+#include <QFont>
+#include <QGuiApplication>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -507,6 +511,37 @@ private Q_SLOTS:
         keys(value);
         calc->equals();
         QCOMPARE(calc->preview(), result);
+    }
+
+    void textFollowsTheDesktop()
+    {
+        const auto points = [](qreal size) { QFont font; font.setPointSizeF(size); return font; };
+        QFont pixels;
+        pixels.setPixelSize(20);
+        QGuiApplication::setFont(points(10));
+        Desktop desktop;
+        QSignalSpy changed(&desktop, &Desktop::textScaleChanged);
+        QCOMPARE(desktop.textScale(), 1.0);
+        QGuiApplication::setFont(points(13));
+        QCOMPARE(changed.size(), 1);
+        QCOMPARE(desktop.textScale(), 1.3);
+        QGuiApplication::setFont(pixels);
+        QCOMPARE(desktop.textScale(), 1.5);
+    }
+
+    void animationsFollowTheDesktop()
+    {
+        const auto set = [](const char *speed) {
+            KConfig globals(QStringLiteral("kdeglobals"));
+            globals.group(QStringLiteral("KDE")).writeEntry("AnimationDurationFactor", speed, KConfig::Notify);
+        };
+        set("1");
+        Desktop desktop;
+        QCOMPARE(desktop.pace(), 1.0);
+        set("0"); // by another program, while this one runs
+        QTRY_COMPARE(desktop.pace(), 0.0);
+        set("1");
+        QTRY_COMPARE(desktop.pace(), 1.0);
     }
 };
 

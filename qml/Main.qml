@@ -5,24 +5,35 @@ import QtQuick.Window
 Window {
     id: window
     readonly property var sizes: ({ basic: [336, 548], scientific: [636, 540], programmer: [520, 736], converter: [336, 640] })
-    readonly property int historyWidth: calc.historyOpen ? 264 : 0
+    readonly property int historyRoom: calc.historyOpen ? 264 : 0
+    readonly property int historyWidth: Math.max(historyRoom, Theme.px(historyRoom))
     readonly property bool filled: visibility === Window.Maximized || visibility === Window.FullScreen
     readonly property Field field: calc.mode === "converter" ? converter.field : display.field
 
     flags: Qt.Window | Qt.FramelessWindowHint
     color: "transparent"
     title: Qt.application.displayName
-    width: sizes[calc.mode][0] + historyWidth
-    height: sizes[calc.mode][1]
-    minimumWidth: sizes[calc.mode][0] * 0.88 + historyWidth
-    minimumHeight: sizes[calc.mode][1] * 0.84
+    width: wide(1)
+    height: high(1)
+    minimumWidth: wide(0.88)
+    minimumHeight: high(0.84)
     visible: true
 
+    // larger with the text of the system, as far as the screen goes
+    function grown(size, screen) {
+        return Math.max(size, Math.min(size * Desktop.textScale, screen * 0.92));
+    }
+    function wide(part) {
+        return grown(sizes[calc.mode][0] * part + historyRoom, Screen.desktopAvailableWidth);
+    }
+    function high(part) {
+        return grown(sizes[calc.mode][1] * part, Screen.desktopAvailableHeight);
+    }
     function fit() {
         if (filled)
             return;
-        width = sizes[calc.mode][0] + historyWidth;
-        height = sizes[calc.mode][1];
+        width = wide(1);
+        height = high(1);
         const right = Screen.virtualX + Screen.desktopAvailableWidth;
         if (x < right && x + width > right)
             x = Math.max(Screen.virtualX, right - width);
@@ -57,6 +68,10 @@ Window {
                 if (pad.visible)
                     pad.lit(token);
         }
+    }
+    Connections {
+        target: Desktop
+        function onTextScaleChanged() { Qt.callLater(window.fit); }
     }
     Frame {
         id: frame
@@ -98,8 +113,8 @@ Window {
         id: main
         anchors { fill: parent; rightMargin: window.historyWidth }
 
-        WindowButtons { x: 18; y: 17.5; window: window }
-        ModeSwitch { anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: 6; y: 9; calc: calc }
+        WindowButtons { x: 18; y: 17.5 + (modes.height - 30) / 2; window: window }
+        ModeSwitch { id: modes; anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: 6; y: 9; calc: calc }
         Row {
             anchors { right: parent.right; rightMargin: 10 }
             y: 10
@@ -119,7 +134,7 @@ Window {
 
         Item {
             id: content
-            anchors { fill: parent; margins: 16; topMargin: 52 }
+            anchors { fill: parent; margins: 16; topMargin: modes.height + 22 }
             readonly property string mode: calc.mode
 
             Display {
@@ -127,7 +142,7 @@ Window {
                 calc: calc
                 visible: content.mode !== "converter"
                 width: parent.width
-                height: content.mode === "basic" ? parent.height * 0.29 : content.mode === "scientific" ? parent.height * 0.26 : 108
+                height: content.mode === "basic" ? parent.height * 0.29 : content.mode === "scientific" ? parent.height * 0.26 : Math.min(Theme.px(108), parent.height * 0.2)
             }
             Converter {
                 id: converter

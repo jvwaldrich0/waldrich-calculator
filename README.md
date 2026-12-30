@@ -31,10 +31,10 @@ Made to sit next to [Vitro](https://github.com/jvwaldrich0/vitro) and [Waldrich 
 
 ## Install
 
-You need Qt 6.8 or later, KWindowSystem 6, [libqalculate](https://qalculate.github.io) 5 or later, CMake and a C++20 compiler. On Arch Linux:
+You need Qt 6.8 or later, KConfig and KWindowSystem 6, [libqalculate](https://qalculate.github.io) 5 or later, CMake and a C++20 compiler. On Arch Linux:
 
 ```sh
-sudo pacman -S --needed base-devel cmake qt6-declarative qt6-tools kwindowsystem libqalculate
+sudo pacman -S --needed base-devel cmake qt6-declarative qt6-tools kconfig kwindowsystem libqalculate
 git clone https://github.com/jvwaldrich0/waldrich-calculator
 cd waldrich-calculator
 ./install.sh

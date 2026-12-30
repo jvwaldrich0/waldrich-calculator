@@ -42,7 +42,7 @@ Item {
     }
     Rectangle {
         anchors.fill: parent
-        anchors.bottomMargin: Math.max(0, parent.height - (picker.searchable ? 44 : 8) - Math.max(1, picker.found.length) * 36 - 8)
+        anchors.bottomMargin: Math.max(0, parent.height - (picker.searchable ? search.height + 20 : 8) - Math.max(1, picker.found.length) * Theme.px(36) - 8)
         radius: 16
         color: Theme.popup
         border.color: Theme.line
@@ -51,22 +51,22 @@ Item {
         Glyph {
             visible: picker.searchable
             x: 14
-            y: 14
-            size: 16
+            y: 10 + (search.height - height) / 2
+            size: Theme.px(16)
             name: "search"
             color: Theme.dim
         }
         TextInput {
             id: search
-            x: 38
+            x: 22 + Theme.px(16)
             y: 10
             opacity: picker.searchable ? 1 : 0
-            width: parent.width - 52
-            height: 24
+            width: parent.width - x - 14
+            height: Theme.px(24)
             verticalAlignment: TextInput.AlignVCenter
             color: Theme.text
             selectionColor: Qt.alpha(Theme.accent, 0.5)
-            font.pixelSize: 14
+            font.pixelSize: Theme.px(14)
             onTextChanged: list.currentIndex = text === "" ? picker.current : 0
             Keys.onUpPressed: list.decrementCurrentIndex()
             Keys.onDownPressed: list.incrementCurrentIndex()
@@ -76,7 +76,7 @@ Item {
         }
         ListView {
             id: list
-            anchors { fill: parent; margins: 6; topMargin: picker.searchable ? 42 : 6 }
+            anchors { fill: parent; margins: 6; topMargin: picker.searchable ? search.height + 18 : 6 }
             clip: true
             boundsBehavior: Flickable.StopAtBounds
             highlightMoveDuration: 0
@@ -87,7 +87,7 @@ Item {
                 required property var modelData
                 readonly property bool chosen: modelData.index === picker.current
                 width: list.width
-                height: 36
+                height: Theme.px(36)
                 radius: 10
                 color: ListView.isCurrentItem || area.containsMouse ? Theme.hover : "transparent"
                 Accessible.role: Accessible.ListItem
@@ -98,20 +98,20 @@ Item {
                     elide: Text.ElideRight
                     text: item.modelData.name
                     color: item.chosen ? Theme.accent : Theme.text
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.px(14)
                 }
                 Text {
                     id: symbol
-                    anchors { right: parent.right; rightMargin: item.chosen ? 32 : 10; verticalCenter: parent.verticalCenter }
+                    anchors { right: parent.right; rightMargin: item.chosen ? 16 + Theme.px(16) : 10; verticalCenter: parent.verticalCenter }
                     text: item.modelData.symbol
                     color: Theme.dim
-                    font.pixelSize: 13
+                    font.pixelSize: Theme.px(13)
                 }
                 Glyph {
                     visible: item.chosen
                     anchors { right: parent.right; rightMargin: 8; verticalCenter: parent.verticalCenter }
                     name: "check"
-                    size: 16
+                    size: Theme.px(16)
                     color: Theme.accent
                 }
                 MouseArea {

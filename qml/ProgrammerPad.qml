@@ -26,7 +26,7 @@ Item {
                 required property var modelData
                 readonly property bool on: root.calc.base === modelData[0]
                 width: bases.width
-                height: 26
+                height: Theme.px(26)
                 radius: 8
                 color: on ? Qt.alpha(Theme.accent, 0.16) : area.containsMouse ? Theme.hover : "transparent"
                 Accessible.role: Accessible.RadioButton
@@ -38,16 +38,16 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: row.modelData[1]
                     color: row.on ? Theme.accent : Theme.dim
-                    font.pixelSize: 11
+                    font.pixelSize: Theme.px(11)
                     font.weight: Font.DemiBold
                 }
                 Text {
                     id: value
-                    anchors { left: parent.left; leftMargin: 52; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
+                    anchors { left: parent.left; leftMargin: Theme.px(52); right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                     horizontalAlignment: Text.AlignRight
                     text: root.calc.bases[row.modelData[0]] ?? "0"
                     color: row.on ? Theme.text : Theme.dim
-                    font.pixelSize: 14
+                    font.pixelSize: Theme.px(14)
                     font.features: ({ "tnum": 1 })
                     fontSizeMode: Text.HorizontalFit
                     minimumPixelSize: 8
@@ -118,8 +118,9 @@ Item {
         anchors.top: bits.bottom
         anchors.topMargin: 10
         width: parent.width
-        height: 24
+        height: sizes.height
         Chips {
+            id: sizes
             options: [8, 16, 32, 64].map(n => ({ value: n, label: n + " bit" }))
             value: root.calc.bits
             onPicked: value => root.calc.bits = value
